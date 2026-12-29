@@ -1,0 +1,50 @@
+/* Keep every rule scoped to our own controls: slides are real HTML/SVG inside this page. */
+#bar, #bar *, #find, #find *, #thumbs, #thumbs > button { box-sizing: border-box; }
+:is(#find, #thumbs, #msg, #show)[hidden] { display: none; }
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+body { display: flex; flex-direction: column; font: 13px var(--vscode-font-family); color: var(--vscode-foreground); background: var(--vscode-editor-background); }
+
+#bar { display: flex; align-items: center; gap: 2px; height: 36px; padding: 0 8px; flex: none; overflow: hidden; border-bottom: 1px solid var(--vscode-panel-border, transparent); background: var(--vscode-editorWidget-background); }
+#bar .gap { width: 10px; flex: none; }
+#bar .grow { flex: 1; }
+#bar button, #find button { display: grid; place-items: center; width: 26px; height: 26px; flex: none; padding: 0; border: 0; border-radius: 5px; color: inherit; background: none; cursor: pointer; }
+#bar button:hover, #find button:hover { background: var(--vscode-toolbar-hoverBackground); }
+#bar button[aria-pressed=true] { background: var(--vscode-toolbar-activeBackground, var(--vscode-toolbar-hoverBackground)); }
+:is(#bar, #find) svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+:is(#bar, #find, #thumbs, #msg) :focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+#view:focus-visible { outline: none; }
+#num { width: 38px; text-align: right; }
+#total { margin-left: 4px; white-space: nowrap; }
+#zoom { width: 44px; text-align: center; }
+#num, #zoom, #total, #hits { font-variant-numeric: tabular-nums; }
+#num, #query { height: 24px; padding: 0 6px; border: 1px solid var(--vscode-input-border, transparent); border-radius: 4px; font: inherit; color: var(--vscode-input-foreground); background: var(--vscode-input-background); }
+
+#find { position: absolute; z-index: 20; top: 42px; right: 18px; display: flex; align-items: center; gap: 2px; padding: 5px 6px; border-radius: 6px; background: var(--vscode-editorWidget-background); border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); box-shadow: 0 2px 8px var(--vscode-widget-shadow); }
+#query { width: 200px; }
+#hits { min-width: 70px; padding: 0 6px; white-space: nowrap; }
+
+main { flex: 1; display: flex; min-height: 0; }
+#thumbs { width: 172px; flex: none; overflow: hidden auto; padding: 10px 0; border-right: 1px solid var(--vscode-panel-border, transparent); background: var(--vscode-sideBar-background); }
+#thumbs button { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 6px 0; border: 0; font: inherit; font-size: 11px; color: var(--vscode-descriptionForeground); background: none; cursor: pointer; }
+.thumb { display: block; width: 132px; overflow: hidden; background: #fff; border-radius: 2px; outline: 1px solid var(--vscode-panel-border, #8884); pointer-events: none; }
+.thumb canvas { display: block; }
+#thumbs button:hover .thumb { outline: 2px solid var(--vscode-list-hoverForeground, var(--vscode-focusBorder)); }
+#thumbs button[aria-current] { color: var(--vscode-foreground); font-weight: 600; }
+#thumbs button[aria-current] .thumb { outline: 2px solid var(--vscode-focusBorder); }
+
+#stage { position: relative; flex: 1; min-width: 0; }
+#view { position: absolute; inset: 0; overflow: auto; }
+.slidePad { padding: 16px; }
+#msg { box-sizing: border-box; position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: var(--vscode-editor-background); }
+.primary { padding: 6px 14px; border: 0; border-radius: 4px; font: inherit; color: var(--vscode-button-foreground); background: var(--vscode-button-background); cursor: pointer; }
+.primary:hover { background: var(--vscode-button-hoverBackground); }
+body.empty #bar, body.empty #thumbs { display: none; }
+
+#show { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; overflow: hidden; background: #000; outline: none; cursor: default; }
+#show canvas { display: block; }
+#show .pending { position: absolute; visibility: hidden; }
+#showNum { position: absolute; right: 14px; bottom: 10px; font-size: 12px; color: #fff; opacity: 0; transition: opacity .2s; text-shadow: 0 0 3px #000; }
+#show:hover #showNum { opacity: .7; }
+
+@media (max-width: 560px) { #thumbs { display: none; } #bar .gap { width: 2px; } }
+@media (prefers-reduced-motion: reduce) { #showNum { transition: none; } }

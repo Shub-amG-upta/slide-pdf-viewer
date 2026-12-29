@@ -1,0 +1,76 @@
+{
+  "name": "slide-pdf-viewer",
+  "displayName": "Slide & PDF Viewer",
+  "description": "View PowerPoint (.pptx) and PDF files inside VS Code: thumbnails, search, zoom and present mode. Works offline.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "keywords": ["pptx", "powerpoint", "pdf", "slides", "viewer"],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "slidePdfViewer.slides",
+        "displayName": "Slide Viewer",
+        "selector": [
+          { "filenamePattern": "*.pptx" },
+          { "filenamePattern": "*.pptm" },
+          { "filenamePattern": "*.ppsx" },
+          { "filenamePattern": "*.potx" },
+          { "filenamePattern": "*.ppt" }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "slidePdfViewer.pdf",
+        "displayName": "PDF Viewer (Slide & PDF)",
+        "selector": [{ "filenamePattern": "*.pdf" }],
+        "priority": "default"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.editorAssociations": { "*.pdf": "slidePdfViewer.pdf" }
+    },
+    "commands": [
+      { "command": "slidePdfViewer.zoomIn", "title": "Zoom In", "category": "Slide & PDF Viewer" },
+      { "command": "slidePdfViewer.zoomOut", "title": "Zoom Out", "category": "Slide & PDF Viewer" },
+      { "command": "slidePdfViewer.fitWidth", "title": "Fit to Width", "category": "Slide & PDF Viewer" },
+      { "command": "slidePdfViewer.find", "title": "Find in Document", "category": "Slide & PDF Viewer" },
+      { "command": "slidePdfViewer.present", "title": "Present", "category": "Slide & PDF Viewer" },
+      { "command": "slidePdfViewer.openExternal", "title": "Open in Default App", "category": "Slide & PDF Viewer" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "slidePdfViewer.zoomIn", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
+        { "command": "slidePdfViewer.zoomOut", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
+        { "command": "slidePdfViewer.fitWidth", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
+        { "command": "slidePdfViewer.find", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
+        { "command": "slidePdfViewer.present", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
+        { "command": "slidePdfViewer.openExternal", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" }
+      ]
+    },
+    "keybindings": [
+      { "command": "slidePdfViewer.zoomIn", "key": "ctrl+=", "mac": "cmd+=", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus" },
+      { "command": "slidePdfViewer.zoomOut", "key": "ctrl+-", "mac": "cmd+-", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus" },
+      { "command": "slidePdfViewer.fitWidth", "key": "ctrl+0", "mac": "cmd+0", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus" },
+      { "command": "slidePdfViewer.find", "key": "ctrl+f", "mac": "cmd+f", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus" }
+    ]
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "tsc --noEmit",
+    "package": "npm run check && npm run build && npx --yes @vscode/vsce@4.1.1 package --no-dependencies --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@aiden0z/pptx-renderer": "1.4.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "1.90.0",
+    "esbuild": "0.28.2",
+    "pdfjs-dist": "6.5.438",
+    "typescript": "^5.4.0"
+  }
+}
