@@ -150,6 +150,26 @@ class Provider implements vscode.CustomReadonlyEditorProvider {
       );
     }
 
+    // One after the other, so a quick Esc cannot overtake the start.
+    let layout: Promise<void> = Promise.resolve();
+    let maximized = false;
+    const run = (command: string) => vscode.commands.executeCommand(command);
+    const startPresenting = async () => {
+      // With several editors side by side, another one may have the keyboard: take it, and use the whole window.
+      panel.reveal(panel.viewColumn);
+      await run('workbench.action.toggleZenMode');
+      // Zen Mode centres the editor with wide margins by default; slides need the full width.
+      if (vscode.workspace.getConfiguration('zenMode').get('centerLayout')) await run('workbench.action.toggleCenteredLayout');
+      maximized = vscode.window.tabGroups.all.length > 1;
+      if (maximized) await run('workbench.action.toggleMaximizeEditorGroup');
+      panel.reveal(panel.viewColumn);
+      void web.postMessage({ type: 'command', name: 'focusShow' });
+    };
+    const stopPresenting = async () => {
+      if (maximized) await run('workbench.action.toggleMaximizeEditorGroup');
+      maximized = false;
+      await run('workbench.action.exitZenMode');
+    };
     disposables.push(
       web.onDidReceiveMessage(async (m: { type: string; wrong?: boolean }) => {
         switch (m.type) {
@@ -161,14 +181,9 @@ class Provider implements vscode.CustomReadonlyEditorProvider {
           case 'openExternal':
             return void vscode.env.openExternal(uri);
           case 'presentStart':
-            await vscode.commands.executeCommand('workbench.action.toggleZenMode');
-            // Zen Mode centres the editor with wide margins by default; slides need the full width.
-            if (vscode.workspace.getConfiguration('zenMode').get('centerLayout')) {
-              await vscode.commands.executeCommand('workbench.action.toggleCenteredLayout');
-            }
-            return;
+            return void (layout = layout.then(startPresenting));
           case 'presentEnd':
-            return void vscode.commands.executeCommand('workbench.action.exitZenMode');
+            return void (layout = layout.then(stopPresenting));
           case 'password': {
             const password = await vscode.window.showInputBox({
               password: true,

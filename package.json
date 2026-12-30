@@ -1,7 +1,7 @@
 {
   "name": "ppt-pdf-viewer",
-  "displayName": "PPT & PDF Viewer",
-  "description": "View PowerPoint (.pptx), PDF and Excel (.xlsx, .xls) files inside VS Code, and preview Markdown as a PDF: search, zoom, thumbnails and present mode. Works offline.",
+  "displayName": "DeckView: PPTX, PowerPoint & Excel Viewer",
+  "description": "Open PowerPoint (.pptx), Excel (.xlsx, .xls) and PDF files inside VS Code, and preview Markdown as a PDF. Thumbnails, search, zoom and present mode. Works offline.",
   "version": "0.2.0",
   "publisher": "SHUBHAMGUPTA",
   "icon": "icon.png",
@@ -10,20 +10,28 @@
     "vscode": "^1.90.0"
   },
   "categories": [
+    "Visualization",
     "Other"
   ],
   "keywords": [
     "pptx",
     "powerpoint",
-    "pdf",
+    "ppt",
     "slides",
+    "presentation",
     "viewer",
-    "markdown",
-    "markdown pdf",
+    "preview",
+    "pdf",
+    "pdf viewer",
     "excel",
+    "excel viewer",
     "xlsx",
+    "xls",
     "csv",
-    "spreadsheet"
+    "spreadsheet",
+    "office",
+    "markdown pdf",
+    "markdown"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [],
@@ -31,7 +39,7 @@
     "customEditors": [
       {
         "viewType": "slidePdfViewer.slides",
-        "displayName": "PPT Viewer (PPT & PDF)",
+        "displayName": "PowerPoint Viewer (DeckView)",
         "selector": [
           {
             "filenamePattern": "*.pptx"
@@ -53,7 +61,7 @@
       },
       {
         "viewType": "slidePdfViewer.pdf",
-        "displayName": "PDF Viewer (PPT & PDF)",
+        "displayName": "PDF Viewer (DeckView)",
         "selector": [
           {
             "filenamePattern": "*.pdf"
@@ -63,7 +71,7 @@
       },
       {
         "viewType": "slidePdfViewer.markdown",
-        "displayName": "Markdown as PDF (PPT & PDF)",
+        "displayName": "Markdown as PDF (DeckView)",
         "selector": [
           {
             "filenamePattern": "*.md"
@@ -76,7 +84,7 @@
       },
       {
         "viewType": "slidePdfViewer.sheet",
-        "displayName": "Excel Viewer (PPT & PDF)",
+        "displayName": "Excel Viewer (DeckView)",
         "selector": [
           {
             "filenamePattern": "*.xlsx"
@@ -101,7 +109,7 @@
       },
       {
         "viewType": "slidePdfViewer.csv",
-        "displayName": "Table Viewer (PPT & PDF)",
+        "displayName": "Table Viewer (DeckView)",
         "selector": [
           {
             "filenamePattern": "*.csv"
@@ -114,7 +122,7 @@
       }
     ],
     "configuration": {
-      "title": "PPT & PDF Viewer",
+      "title": "DeckView",
       "properties": {
         "slidePdfViewer.markdown.pageSize": {
           "type": "string",
@@ -143,43 +151,43 @@
       {
         "command": "slidePdfViewer.zoomIn",
         "title": "Zoom In",
-        "category": "PPT & PDF Viewer"
+        "category": "DeckView"
       },
       {
         "command": "slidePdfViewer.zoomOut",
         "title": "Zoom Out",
-        "category": "PPT & PDF Viewer"
+        "category": "DeckView"
       },
       {
         "command": "slidePdfViewer.fitWidth",
         "title": "Fit to Width",
-        "category": "PPT & PDF Viewer"
+        "category": "DeckView"
       },
       {
         "command": "slidePdfViewer.find",
         "title": "Find in Document",
-        "category": "PPT & PDF Viewer"
+        "category": "DeckView"
       },
       {
         "command": "slidePdfViewer.present",
         "title": "Present",
-        "category": "PPT & PDF Viewer"
+        "category": "DeckView"
       },
       {
         "command": "slidePdfViewer.openExternal",
         "title": "Open in Default App",
-        "category": "PPT & PDF Viewer"
+        "category": "DeckView"
       },
       {
         "command": "slidePdfViewer.markdownPreview",
         "title": "Preview Markdown as PDF",
-        "category": "PPT & PDF Viewer",
+        "category": "DeckView",
         "icon": "$(file-pdf)"
       },
       {
         "command": "slidePdfViewer.markdownSave",
         "title": "Save Markdown as PDF…",
-        "category": "PPT & PDF Viewer"
+        "category": "DeckView"
       }
     ],
     "menus": {
@@ -277,5 +285,16 @@
     "pdfjs-dist": "6.5.438",
     "typescript": "^5.4.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shub-amG-upta/slide-pdf-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Shub-amG-upta/slide-pdf-viewer/issues"
+  },
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
   }
 }

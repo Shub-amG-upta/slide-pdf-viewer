@@ -226,6 +226,9 @@ const commands: Record<string, () => void> = {
   fitWidth: () => engine?.fit('width'),
   find: openFind,
   present,
+  focusShow: () => {
+    if (showing >= 0) $('show').focus();
+  },
 };
 $('toggle').onclick = () => setSidebar(!state.sidebar);
 $('prev').onclick = () => go(engine!.current - 1);
