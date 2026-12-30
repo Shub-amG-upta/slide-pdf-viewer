@@ -1,8 +1,8 @@
 {
   "name": "ppt-pdf-viewer",
-  "displayName": "DeckView: PPTX, PowerPoint & Excel Viewer",
+  "displayName": "PPT, PPTX & PDF Viewer: PowerPoint, Excel | DeckView",
   "description": "Open PowerPoint (.pptx), Excel (.xlsx, .xls) and PDF files inside VS Code, and preview Markdown as a PDF. Thumbnails, search, zoom and present mode. Works offline.",
-  "version": "0.2.0",
+  "version": "1.0.1",
   "publisher": "SHUBHAMGUPTA",
   "icon": "icon.png",
   "license": "MIT",

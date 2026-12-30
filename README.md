@@ -1,4 +1,4 @@
-# DeckView: PPTX, PowerPoint & Excel Viewer
+# PPT, PPTX & PDF Viewer: PowerPoint, Excel | DeckView
 
 **Open PowerPoint, Excel and PDF files right inside VS Code.** Click a file and it opens in a tab. No PowerPoint, no LibreOffice, no setup. Everything runs on your machine; no file is uploaded.
 
@@ -65,7 +65,7 @@ To start a new page, put `<div style="break-before: page"></div>` on its own lin
 ```bash
 npm install
 npm run package                                    # makes the .vsix
-code --install-extension ppt-pdf-viewer-0.2.0.vsix
+code --install-extension ppt-pdf-viewer-1.0.1.vsix
 ```
 
 Uses [pdf.js](https://github.com/mozilla/pdf.js), [pptx-renderer](https://github.com/aiden0z/pptx-renderer) and [SheetJS](https://sheetjs.com), all Apache-2.0 (licences in `dist/licenses`).
