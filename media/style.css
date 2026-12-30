@@ -48,3 +48,39 @@ body.empty #bar, body.empty #thumbs { display: none; }
 
 @media (max-width: 560px) { #thumbs { display: none; } #bar .gap { width: 2px; } }
 @media (prefers-reduced-motion: reduce) { #showNum { transition: none; } }
+
+/* Spreadsheets. The sheet itself stays white, because cell colours in files assume it. */
+.sheet #bar { height: auto; min-height: 36px; align-items: flex-start; padding: 5px 8px; box-sizing: border-box; }
+#cellName { flex: none; min-width: 56px; padding: 4px 8px 4px 2px; font-variant-numeric: tabular-nums; color: var(--vscode-descriptionForeground); }
+#cellText { flex: 1; min-width: 0; min-height: 25px; max-height: 76px; margin-right: 8px; padding: 3px 8px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--vscode-input-border, transparent); border-radius: 4px; color: var(--vscode-input-foreground); background: var(--vscode-input-background); user-select: text; }
+#cellText a { color: var(--vscode-textLink-foreground); }
+.sheet #bar #zoom { width: 44px; font: inherit; }
+.sheet #view { background: #fff; color: #000; outline: none; }
+/* Column widths in files are made for Calibri. Without it, the usual fallbacks are wider and would cut text off. */
+@font-face { font-family: SheetFallback; src: local("Helvetica Neue"), local("Arial"), local("Liberation Sans"); size-adjust: 90%; }
+@font-face { font-family: SheetFallback; font-weight: 700; src: local("Helvetica Neue Bold"), local("Arial Bold"), local("Liberation Sans Bold"); size-adjust: 90%; }
+#grid { display: grid; position: relative; min-width: 100%; min-height: 100%; font-family: Calibri, Carlito, SheetFallback, sans-serif; line-height: 1.22; user-select: none; cursor: cell; }
+#grid > div { grid-area: 1 / 1; position: relative; overflow: hidden; }
+#cols, #rows, #corner { background: #fff; }
+#grid > #cols { position: sticky; top: 0; z-index: 2; align-self: start; }
+#grid > #rows { position: sticky; left: 0; z-index: 3; justify-self: start; }
+#grid > #corner { position: sticky; top: 0; left: 0; z-index: 4; align-self: start; justify-self: start; }
+#cols.frozen, #corner.frozen { box-shadow: 0 1px 0 #9a9a9a; } #rows.frozen { box-shadow: 1px 0 0 #9a9a9a; } #corner.frozen { box-shadow: 1px 1px 0 #9a9a9a; }
+#grid i, #grid .c, #grid .sel, #grid .ch, #grid .rh, #grid .band { position: absolute; box-sizing: border-box; }
+#grid i { background: #e1e1e1; }
+#grid .band { left: 0; top: 0; background: #f3f3f3; }
+#grid :is(.ch, .rh) { display: grid; place-items: center; overflow: hidden; font-size: .82em; color: #555; background: #f3f3f3; border: 0 solid #cfcfcf; border-right-width: 1px; border-bottom-width: 1px; }
+#grid .ch { top: 0; } #grid .rh { left: 0; }
+#grid :is(.ch, .rh).on { color: #0b5c33; background: #d9ead9; font-weight: 600; }
+#grid .c { display: flex; align-items: flex-end; width: max-content; padding: 0 3px; overflow: hidden; white-space: pre; }
+#grid .c span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#grid .c.o { background: #fff; } #grid .c.m { background: #fff; border: 0 solid #e1e1e1; border-right-width: 1px; border-bottom-width: 1px; }
+#grid .c.w { white-space: pre-wrap; overflow-wrap: anywhere; }
+#grid .sel { border: 2px solid #107c41; background: #107c4114; pointer-events: none; }
+#foot { flex: none; display: flex; align-items: center; min-height: 30px; border-top: 1px solid var(--vscode-panel-border, transparent); background: var(--vscode-editorWidget-background); }
+#tabs { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+#tabs button { flex: none; padding: 7px 14px; border: 0; border-top: 2px solid transparent; font: inherit; color: var(--vscode-descriptionForeground); background: none; cursor: pointer; }
+#tabs button:hover { color: var(--vscode-foreground); }
+#tabs button[aria-selected=true] { color: var(--vscode-foreground); font-weight: 600; border-top-color: var(--vscode-focusBorder); background: var(--vscode-editor-background); }
+#tabs button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -2px; }
+#sums { margin-left: auto; padding: 0 12px; white-space: pre; font-variant-numeric: tabular-nums; color: var(--vscode-descriptionForeground); }

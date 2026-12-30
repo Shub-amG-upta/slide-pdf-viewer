@@ -7,7 +7,7 @@ const common = { bundle: true, minify: true, logLevel: 'info', legalComments: 'n
 await Promise.all([
   build({ ...common, entryPoints: ['src/extension.ts'], outfile: 'dist/extension.js', platform: 'node', format: 'cjs', target: 'node20', external: ['vscode'] }),
   // Split so a PDF tab never loads the slide engine, and the other way round.
-  build({ ...common, entryPoints: { main: 'src/webview/main.ts' }, outdir: 'dist/webview', platform: 'browser', format: 'esm', splitting: true, target: 'chrome122', define: { 'process.env.NODE_ENV': '"production"' } }),
+  build({ ...common, entryPoints: { main: 'src/webview/main.ts', sheet: 'src/webview/sheet.ts' }, outdir: 'dist/webview', platform: 'browser', format: 'esm', splitting: true, target: 'chrome122', define: { 'process.env.NODE_ENV': '"production"' } }),
 ]);
 
 const pdf = 'node_modules/pdfjs-dist';
@@ -19,5 +19,6 @@ cpSync(`${pdf}/web/pdf_viewer.css`, 'dist/pdfjs/pdf_viewer.css');
 cpSync('media/style.css', 'dist/style.css');
 mkdirSync('dist/licenses', { recursive: true });
 cpSync(`${pdf}/LICENSE`, 'dist/licenses/pdfjs-dist.txt');
+cpSync('node_modules/xlsx/LICENSE', 'dist/licenses/sheetjs.txt');
 cpSync('node_modules/@aiden0z/pptx-renderer/LICENSE', 'dist/licenses/pptx-renderer.txt');
 cpSync('node_modules/@aiden0z/pptx-renderer/THIRD_PARTY_NOTICES.md', 'dist/licenses/pptx-renderer-third-party.md');

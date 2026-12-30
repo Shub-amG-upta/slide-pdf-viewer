@@ -1,4 +1,5 @@
 import type { Engine, EngineEvents } from './engine';
+import { $, button, findBox, mod } from './ui';
 
 declare function acquireVsCodeApi(): { postMessage(m: unknown): void; getState(): State | undefined; setState(s: State): void };
 interface State {
@@ -7,27 +8,10 @@ interface State {
 }
 
 const vscode = acquireVsCodeApi();
-const { kind, legacy, dist } = document.body.dataset as { kind: 'pdf' | 'slides'; legacy: string; dist: string };
+const { kind, legacy, markdown, dist } = document.body.dataset as { kind: 'pdf' | 'slides'; legacy: string; markdown: string; dist: string };
+const isMarkdown = markdown === 'true';
 const noun = kind === 'pdf' ? 'Page' : 'Slide';
 const state: State = { page: 0, sidebar: true, ...vscode.getState() };
-
-const icon = (d: string) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
-const ICONS = {
-  sidebar: 'M2 3h12v10H2zM6 3v10',
-  up: 'M4 10l4-4 4 4',
-  down: 'M4 6l4 4 4-4',
-  minus: 'M3 8h10',
-  plus: 'M3 8h10M8 3v10',
-  width: 'M2 3v10M14 3v10M4 8h8M6 6L4 8l2 2M10 6l2 2-2 2',
-  page: 'M4 2h8v12H4zM8 5v6M6.5 6.5L8 5l1.5 1.5M6.5 9.5L8 11l1.5-1.5',
-  search: 'M7 2.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM10.3 10.3L14 14',
-  play: 'M4 3l9 5-9 5z',
-  external: 'M9 2.5h4.5V7M13.5 2.5L7.5 8.5M12 9.5v4H2.5V4h4',
-  close: 'M4 4l8 8M12 4l-8 8',
-};
-const button = (id: string, title: string, i: keyof typeof ICONS) =>
-  `<button id="${id}" title="${title}" aria-label="${title}">${icon(ICONS[i])}</button>`;
-const mod = /Mac/.test(navigator.platform) ? '⌘' : 'Ctrl+';
 
 document.body.insertAdjacentHTML(
   'afterbegin',
@@ -40,17 +24,13 @@ document.body.insertAdjacentHTML(
     ${button('out', `Zoom out (${mod}-)`, 'minus')}<span id="zoom">100%</span>${button('in', `Zoom in (${mod}=)`, 'plus')}
     ${button('fitw', `Fit width (${mod}0)`, 'width')}${button('fitp', `Fit whole ${noun.toLowerCase()}`, 'page')}
     <span class="grow"></span>
-    ${button('search', `Find (${mod}F)`, 'search')}${button('play', 'Present', 'play')}${button('ext', 'Open in default app', 'external')}
+    ${button('search', `Find (${mod}F)`, 'search')}${button('play', 'Present', 'play')}${isMarkdown ? button('save', 'Save as PDF', 'save') : button('ext', 'Open in default app', 'external')}
   </header>
-  <div id="find" role="search" hidden>
-    <input id="query" placeholder="Find in document" aria-label="Find in document"><span id="hits" aria-live="polite"></span>
-    ${button('fprev', 'Previous match (Shift+Enter)', 'up')}${button('fnext', 'Next match (Enter)', 'down')}${button('fclose', 'Close (Esc)', 'close')}
-  </div>
-  <main><nav id="thumbs" aria-label="Thumbnails"></nav><div id="stage"><div id="view" tabindex="0"></div><div id="msg" role="status">Loading…</div></div></main>
+  ${findBox}
+  <main><nav id="thumbs" aria-label="Thumbnails"></nav><div id="stage"><div id="view" tabindex="0"></div><div id="msg" role="status">${isMarkdown ? 'Making the PDF…' : 'Loading…'}</div></div></main>
   <div id="show" hidden tabindex="-1" aria-label="Present mode"><div id="showSlide"></div><div id="showNum"></div></div>`,
 );
 
-const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const view = $<HTMLDivElement>('view');
 const thumbs = $('thumbs');
 const num = $<HTMLInputElement>('num');
@@ -256,7 +236,8 @@ $('fitw').onclick = commands.fitWidth;
 $('fitp').onclick = () => engine?.fit('page');
 $('search').onclick = () => ($('find').hidden ? openFind() : closeFind());
 $('play').onclick = present;
-$('ext').onclick = openOutside.run;
+if (isMarkdown) $('save').onclick = () => vscode.postMessage({ type: 'save' });
+else $('ext').onclick = openOutside.run;
 $('fnext').onclick = () => step(1);
 $('fprev').onclick = () => step(-1);
 $('fclose').onclick = closeFind;
@@ -327,6 +308,7 @@ async function load(bytes: Uint8Array, reload: boolean) {
           })
         : await (await import('./slides')).createSlidesEngine(view, dist, events);
     const page = state.page;
+    const keepPlace = reload && engine.count > 0;
     loaded = false;
     await engine.load(bytes);
     loaded = true;
@@ -334,7 +316,9 @@ async function load(bytes: Uint8Array, reload: boolean) {
     $('total').textContent = `/ ${engine.count}`;
     buildThumbs();
     if (!$('find').hidden && query.value) engine.find(query.value, 0);
-    go(page);
+    // A PDF engine that is reloading has already put the view back where it was.
+    if (kind === 'pdf' && keepPlace) setPage(engine.current);
+    else go(page);
     if (showing >= 0) {
       showing = Math.min(showing, engine.count - 1);
       void drawShow();
@@ -350,7 +334,7 @@ async function load(bytes: Uint8Array, reload: boolean) {
 window.addEventListener('message', (e: MessageEvent) => {
   const m = e.data;
   if (m.type === 'data') queue = queue.then(() => load(m.bytes, m.reload));
-  else if (m.type === 'error') message(`Could not open this file: ${m.message}`, openOutside);
+  else if (m.type === 'error') message(isMarkdown ? `Could not make the PDF: ${m.message}` : `Could not open this file: ${m.message}`, isMarkdown ? undefined : openOutside);
   else if (m.type === 'password') givePassword?.(m.password);
   else if (m.type === 'command') commands[m.name]?.();
 });

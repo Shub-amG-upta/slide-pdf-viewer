@@ -86,6 +86,10 @@ export async function createPdfEngine(
       const first = (await next.getPage(1)).getViewport({ scale: 1 });
       const previous = doc;
       const scale = viewer.currentScale;
+      // Remember the exact spot, so a rebuild or an edit does not move the page being read.
+      const at = previous ? viewer.currentPageNumber : 0;
+      const top = (page: number) => (viewer.getPageView(page - 1) as { div: HTMLElement }).div.offsetTop;
+      const offset = previous ? host.scrollTop - top(at) : 0;
       const ready = new Promise<void>((resolve) => eventBus.on('pagesinit', () => resolve(), { once: true }));
       doc = next;
       aspect = first.width / first.height;
@@ -94,6 +98,7 @@ export async function createPdfEngine(
       await ready;
       if (fit) applyFit();
       else viewer.currentScale = scale;
+      if (previous) host.scrollTop = top(Math.min(at, next.numPages)) + offset;
       void previous?.loadingTask.destroy();
     },
     goTo(index) {

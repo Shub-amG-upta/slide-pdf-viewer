@@ -1,63 +1,267 @@
 {
-  "name": "slide-pdf-viewer",
-  "displayName": "Slide & PDF Viewer",
-  "description": "View PowerPoint (.pptx) and PDF files inside VS Code: thumbnails, search, zoom and present mode. Works offline.",
-  "version": "0.1.0",
-  "publisher": "local",
-  "private": true,
+  "name": "ppt-pdf-viewer",
+  "displayName": "PPT & PDF Viewer",
+  "description": "View PowerPoint (.pptx), PDF and Excel (.xlsx, .xls) files inside VS Code, and preview Markdown as a PDF: search, zoom, thumbnails and present mode. Works offline.",
+  "version": "0.2.0",
+  "publisher": "SHUBHAMGUPTA",
+  "icon": "icon.png",
   "license": "MIT",
-  "engines": { "vscode": "^1.90.0" },
-  "categories": ["Other"],
-  "keywords": ["pptx", "powerpoint", "pdf", "slides", "viewer"],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "pdf",
+    "slides",
+    "viewer",
+    "markdown",
+    "markdown pdf",
+    "excel",
+    "xlsx",
+    "csv",
+    "spreadsheet"
+  ],
   "main": "./dist/extension.js",
   "activationEvents": [],
   "contributes": {
     "customEditors": [
       {
         "viewType": "slidePdfViewer.slides",
-        "displayName": "Slide Viewer",
+        "displayName": "PPT Viewer (PPT & PDF)",
         "selector": [
-          { "filenamePattern": "*.pptx" },
-          { "filenamePattern": "*.pptm" },
-          { "filenamePattern": "*.ppsx" },
-          { "filenamePattern": "*.potx" },
-          { "filenamePattern": "*.ppt" }
+          {
+            "filenamePattern": "*.pptx"
+          },
+          {
+            "filenamePattern": "*.pptm"
+          },
+          {
+            "filenamePattern": "*.ppsx"
+          },
+          {
+            "filenamePattern": "*.potx"
+          },
+          {
+            "filenamePattern": "*.ppt"
+          }
         ],
         "priority": "default"
       },
       {
         "viewType": "slidePdfViewer.pdf",
-        "displayName": "PDF Viewer (Slide & PDF)",
-        "selector": [{ "filenamePattern": "*.pdf" }],
+        "displayName": "PDF Viewer (PPT & PDF)",
+        "selector": [
+          {
+            "filenamePattern": "*.pdf"
+          }
+        ],
         "priority": "default"
+      },
+      {
+        "viewType": "slidePdfViewer.markdown",
+        "displayName": "Markdown as PDF (PPT & PDF)",
+        "selector": [
+          {
+            "filenamePattern": "*.md"
+          },
+          {
+            "filenamePattern": "*.markdown"
+          }
+        ],
+        "priority": "option"
+      },
+      {
+        "viewType": "slidePdfViewer.sheet",
+        "displayName": "Excel Viewer (PPT & PDF)",
+        "selector": [
+          {
+            "filenamePattern": "*.xlsx"
+          },
+          {
+            "filenamePattern": "*.xlsm"
+          },
+          {
+            "filenamePattern": "*.xltx"
+          },
+          {
+            "filenamePattern": "*.xls"
+          },
+          {
+            "filenamePattern": "*.xlsb"
+          },
+          {
+            "filenamePattern": "*.ods"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "slidePdfViewer.csv",
+        "displayName": "Table Viewer (PPT & PDF)",
+        "selector": [
+          {
+            "filenamePattern": "*.csv"
+          },
+          {
+            "filenamePattern": "*.tsv"
+          }
+        ],
+        "priority": "option"
       }
     ],
+    "configuration": {
+      "title": "PPT & PDF Viewer",
+      "properties": {
+        "slidePdfViewer.markdown.pageSize": {
+          "type": "string",
+          "enum": [
+            "A4",
+            "Letter"
+          ],
+          "default": "A4",
+          "scope": "resource",
+          "description": "Page size when a Markdown file is shown or saved as a PDF."
+        },
+        "slidePdfViewer.markdown.browserPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Browser program used to make PDFs from Markdown. Leave empty to find Chrome, Edge, Chromium or Brave automatically."
+        }
+      }
+    },
     "configurationDefaults": {
-      "workbench.editorAssociations": { "*.pdf": "slidePdfViewer.pdf" }
+      "workbench.editorAssociations": {
+        "*.pdf": "slidePdfViewer.pdf"
+      }
     },
     "commands": [
-      { "command": "slidePdfViewer.zoomIn", "title": "Zoom In", "category": "Slide & PDF Viewer" },
-      { "command": "slidePdfViewer.zoomOut", "title": "Zoom Out", "category": "Slide & PDF Viewer" },
-      { "command": "slidePdfViewer.fitWidth", "title": "Fit to Width", "category": "Slide & PDF Viewer" },
-      { "command": "slidePdfViewer.find", "title": "Find in Document", "category": "Slide & PDF Viewer" },
-      { "command": "slidePdfViewer.present", "title": "Present", "category": "Slide & PDF Viewer" },
-      { "command": "slidePdfViewer.openExternal", "title": "Open in Default App", "category": "Slide & PDF Viewer" }
+      {
+        "command": "slidePdfViewer.zoomIn",
+        "title": "Zoom In",
+        "category": "PPT & PDF Viewer"
+      },
+      {
+        "command": "slidePdfViewer.zoomOut",
+        "title": "Zoom Out",
+        "category": "PPT & PDF Viewer"
+      },
+      {
+        "command": "slidePdfViewer.fitWidth",
+        "title": "Fit to Width",
+        "category": "PPT & PDF Viewer"
+      },
+      {
+        "command": "slidePdfViewer.find",
+        "title": "Find in Document",
+        "category": "PPT & PDF Viewer"
+      },
+      {
+        "command": "slidePdfViewer.present",
+        "title": "Present",
+        "category": "PPT & PDF Viewer"
+      },
+      {
+        "command": "slidePdfViewer.openExternal",
+        "title": "Open in Default App",
+        "category": "PPT & PDF Viewer"
+      },
+      {
+        "command": "slidePdfViewer.markdownPreview",
+        "title": "Preview Markdown as PDF",
+        "category": "PPT & PDF Viewer",
+        "icon": "$(file-pdf)"
+      },
+      {
+        "command": "slidePdfViewer.markdownSave",
+        "title": "Save Markdown as PDF…",
+        "category": "PPT & PDF Viewer"
+      }
     ],
     "menus": {
+      "editor/title": [
+        {
+          "command": "slidePdfViewer.markdownPreview",
+          "group": "navigation",
+          "when": "editorLangId == markdown && resourceScheme == file && !activeCustomEditorId"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "slidePdfViewer.markdownPreview",
+          "group": "navigation@50",
+          "when": "resourceExtname =~ /^\\.(md|markdown)$/i && resourceScheme == file"
+        },
+        {
+          "command": "slidePdfViewer.markdownSave",
+          "group": "navigation@51",
+          "when": "resourceExtname =~ /^\\.(md|markdown)$/i && resourceScheme == file"
+        }
+      ],
       "commandPalette": [
-        { "command": "slidePdfViewer.zoomIn", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
-        { "command": "slidePdfViewer.zoomOut", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
-        { "command": "slidePdfViewer.fitWidth", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
-        { "command": "slidePdfViewer.find", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
-        { "command": "slidePdfViewer.present", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" },
-        { "command": "slidePdfViewer.openExternal", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./" }
+        {
+          "command": "slidePdfViewer.zoomIn",
+          "when": "activeCustomEditorId =~ /^slidePdfViewer\\./"
+        },
+        {
+          "command": "slidePdfViewer.zoomOut",
+          "when": "activeCustomEditorId =~ /^slidePdfViewer\\./"
+        },
+        {
+          "command": "slidePdfViewer.fitWidth",
+          "when": "activeCustomEditorId =~ /^slidePdfViewer\\./"
+        },
+        {
+          "command": "slidePdfViewer.find",
+          "when": "activeCustomEditorId =~ /^slidePdfViewer\\./"
+        },
+        {
+          "command": "slidePdfViewer.present",
+          "when": "activeCustomEditorId =~ /^slidePdfViewer\\.(slides|pdf|markdown)$/"
+        },
+        {
+          "command": "slidePdfViewer.openExternal",
+          "when": "activeCustomEditorId =~ /^slidePdfViewer\\./"
+        },
+        {
+          "command": "slidePdfViewer.markdownPreview",
+          "when": "editorLangId == markdown && !activeCustomEditorId"
+        },
+        {
+          "command": "slidePdfViewer.markdownSave",
+          "when": "editorLangId == markdown || activeCustomEditorId == slidePdfViewer.markdown"
+        }
       ]
     },
     "keybindings": [
-      { "command": "slidePdfViewer.zoomIn", "key": "ctrl+=", "mac": "cmd+=", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus" },
-      { "command": "slidePdfViewer.zoomOut", "key": "ctrl+-", "mac": "cmd+-", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus" },
-      { "command": "slidePdfViewer.fitWidth", "key": "ctrl+0", "mac": "cmd+0", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus" },
-      { "command": "slidePdfViewer.find", "key": "ctrl+f", "mac": "cmd+f", "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus" }
+      {
+        "command": "slidePdfViewer.zoomIn",
+        "key": "ctrl+=",
+        "mac": "cmd+=",
+        "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus"
+      },
+      {
+        "command": "slidePdfViewer.zoomOut",
+        "key": "ctrl+-",
+        "mac": "cmd+-",
+        "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus"
+      },
+      {
+        "command": "slidePdfViewer.fitWidth",
+        "key": "ctrl+0",
+        "mac": "cmd+0",
+        "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus"
+      },
+      {
+        "command": "slidePdfViewer.find",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "activeCustomEditorId =~ /^slidePdfViewer\\./ && !sideBarFocus && !panelFocus && !auxiliaryBarFocus"
+      }
     ]
   },
   "scripts": {
@@ -71,6 +275,7 @@
     "@types/vscode": "1.90.0",
     "esbuild": "0.28.2",
     "pdfjs-dist": "6.5.438",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }
